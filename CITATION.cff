@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or methodology, please cite the underlying bachelor thesis."
+type: software
+title: "Geospatial Foundation Models for Wetland Classification (code and result artefacts)"
+authors:
+  - family-names: "Ban Spaak"
+    given-names: "Stellan"
+    affiliation: "KTH Royal Institute of Technology"
+license: "MIT"
+year: 2026
+preferred-citation:
+  type: thesis
+  title: "Geospatial Foundation Models for Wetland Classification: A Methodological Comparison of AlphaEarth, TESSERA, and a Handcrafted Sentinel-1/2 Baseline on Swedish BIOTOP SE Polygons"
+  authors:
+    - family-names: "Ban Spaak"
+      given-names: "Stellan"
+      affiliation: "KTH Royal Institute of Technology"
+  thesis-type: "Bachelor's thesis"
+  institution:
+    name: "KTH Royal Institute of Technology"
+    address: "Stockholm, Sweden"
+  year: 2026
+  # Once your thesis is published in DiVA, fill in:
+  # url: "https://kth.diva-portal.org/smash/record.jsf?pid=diva2:XXXXXXX"
+  # identifiers:
+  #   - type: other
+  #     value: "TRITA-XXX-EX 2025:XXXX"
+  #     description: "TRITA series identifier"
+keywords:
+  - "geospatial foundation models"
+  - "wetland classification"
+  - "BIOTOP SE"
+  - "AlphaEarth"
+  - "TESSERA"
+  - "spatial cross-validation"
+  - "label efficiency"
+  - "Sentinel-1"
+  - "Sentinel-2"

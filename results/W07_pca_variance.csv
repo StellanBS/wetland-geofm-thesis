@@ -1,0 +1,10 @@
+feature_set,threshold,n_components,total_dims
+AlphaEarth,0.9,15,64
+AlphaEarth,0.95,22,64
+AlphaEarth,0.99,41,64
+TESSERA,0.9,35,128
+TESSERA,0.95,53,128
+TESSERA,0.99,90,128
+Sentinel,0.9,6,42
+Sentinel,0.95,9,42
+Sentinel,0.99,20,42

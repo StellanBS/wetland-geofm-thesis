@@ -1,0 +1,5 @@
+rule,class_label,n_polygons,n_folds_represented,threshold_met,recommended_action
+1 — Reed wetland (447),2,1746,5,True,Keep as class 2
+2 — Shrub wetland (540),3,1618,5,True,Keep as class 3 (pending manual inspection)
+3 — Human-modified (340+648),5,6194,5,True,"OPTIONAL SPLIT: 340 (3156 poly, 5 folds) and 648 (3038 poly, 5 folds) both meet thresholds — consider splitting"
+4 — Forested subtypes (W06),4 (subtypes),40295,5,True,"W06 VIABLE: Conifer-dominated: 18280 poly, 5 folds; Mixed: 9847 poly, 5 folds; Deciduous-dominated: 12168 poly, 5 folds"

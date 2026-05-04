@@ -1,0 +1,4 @@
+feature_set,aulc_raw,aulc_normalized,max_f1,min_f1
+AlphaEarth,1.3943,0.5358,0.6015,0.4458
+TESSERA,1.2218,0.4695,0.5506,0.3783
+Sentinel,1.3204,0.5074,0.5587,0.4224

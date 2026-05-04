@@ -1,0 +1,4 @@
+feature_set,silhouette,davies_bouldin,knn_5_train_acc
+AlphaEarth,0.0446,4.128,0.7551
+TESSERA,0.0171,5.5151,0.7175
+Sentinel,0.0363,4.0494,0.7139

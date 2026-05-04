@@ -1,0 +1,7 @@
+classifier,feature_set,vs,delta_macro_f1,p_value,embed_better_in_folds
+LogReg,AlphaEarth,Sentinel,0.033,0.0625,5
+LogReg,TESSERA,Sentinel,-0.0002,1.0,3
+RF,AlphaEarth,Sentinel,0.0284,0.0625,5
+RF,TESSERA,Sentinel,-0.0379,0.0625,0
+LightGBM,AlphaEarth,Sentinel,0.0389,0.0625,5
+LightGBM,TESSERA,Sentinel,-0.001,0.8125,2

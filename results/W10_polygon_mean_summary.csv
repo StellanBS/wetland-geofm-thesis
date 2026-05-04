@@ -1,0 +1,19 @@
+feature_set,classifier,macro_f1_mean,macro_f1_std,bal_acc_mean
+AE poly-mean,LightGBM,0.6676,0.0077,0.7022
+TESSERA poly-mean,LightGBM,0.6406,0.0094,0.6743
+Sentinel poly-mean,LightGBM,0.6369,0.0124,0.6771
+AE single-point,LightGBM,0.6314,0.0116,0.6755
+AE poly-mean,LogReg,0.6277,0.0074,0.7093
+AE poly-mean,RF,0.6264,0.0149,0.5987
+Sentinel poly-mean,RF,0.609,0.0163,0.5839
+Sentinel poly-mean,LogReg,0.6087,0.0043,0.6792
+TESSERA poly-mean,LogReg,0.6063,0.0065,0.6847
+AE single-point,LogReg,0.5995,0.0082,0.6811
+AE single-point,RF,0.5956,0.0182,0.5671
+Sentinel single-point,LightGBM,0.5925,0.009,0.6306
+TESSERA single-point,LightGBM,0.5915,0.0107,0.6289
+TESSERA poly-mean,RF,0.5876,0.0164,0.5704
+Sentinel single-point,RF,0.5672,0.0182,0.5421
+Sentinel single-point,LogReg,0.5665,0.0089,0.6327
+TESSERA single-point,LogReg,0.5663,0.0056,0.6444
+TESSERA single-point,RF,0.5294,0.0101,0.5115

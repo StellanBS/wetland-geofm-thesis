@@ -1,0 +1,21 @@
+feature_set,year_pair,class,class_name,mean_cosine,std_cosine
+AlphaEarth,2019-2018,1,Open wetland,0.9457,0.0228
+AlphaEarth,2019-2018,2,Reed wetland,0.9491,0.0158
+AlphaEarth,2019-2018,3,Shrub/half-high wetland,0.9508,0.0183
+AlphaEarth,2019-2018,4,Forested wetland,0.9702,0.0255
+AlphaEarth,2019-2018,5,Human-modified wetland,0.9451,0.0298
+AlphaEarth,2019-2020,1,Open wetland,0.9384,0.0286
+AlphaEarth,2019-2020,2,Reed wetland,0.9473,0.0208
+AlphaEarth,2019-2020,3,Shrub/half-high wetland,0.943,0.0231
+AlphaEarth,2019-2020,4,Forested wetland,0.9598,0.0239
+AlphaEarth,2019-2020,5,Human-modified wetland,0.9276,0.0324
+TESSERA,2019-2018,1,Open wetland,0.7439,0.3204
+TESSERA,2019-2018,2,Reed wetland,0.8092,0.2443
+TESSERA,2019-2018,3,Shrub/half-high wetland,0.8524,0.1683
+TESSERA,2019-2018,4,Forested wetland,0.8658,0.1896
+TESSERA,2019-2018,5,Human-modified wetland,0.8463,0.1666
+TESSERA,2019-2020,1,Open wetland,0.7376,0.318
+TESSERA,2019-2020,2,Reed wetland,0.8036,0.2431
+TESSERA,2019-2020,3,Shrub/half-high wetland,0.8491,0.1689
+TESSERA,2019-2020,4,Forested wetland,0.8742,0.1904
+TESSERA,2019-2020,5,Human-modified wetland,0.8388,0.1652

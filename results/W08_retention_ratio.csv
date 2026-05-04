@@ -1,0 +1,7 @@
+feature_set,config,n_years,n_dims,macro_f1_mean,macro_f1_std
+AlphaEarth,2018_2019,2,128,0.6159,0.0131
+AlphaEarth,2018_2019_2020,3,192,0.62,0.012
+AlphaEarth,2019_only,1,64,0.5995,0.009
+TESSERA,2018_2019,2,256,0.5772,0.0068
+TESSERA,2018_2019_2020,3,384,0.578,0.0077
+TESSERA,2019_only,1,128,0.5663,0.0061

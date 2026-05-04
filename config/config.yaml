@@ -1,0 +1,208 @@
+# ============================================================================
+# SF100X Wetland Thesis — Central Configuration
+# ============================================================================
+# This file stores all parameters, thresholds, and mappings for the wetland-
+# focused GFM embedding evaluation. Edit values here rather than in notebooks.
+# ============================================================================
+
+# --- Google Earth Engine ---------------------------------------------------
+gee:
+  project: "<YOUR_GEE_PROJECT_ID>"
+  biotope_asset: "projects/<YOUR_GEE_PROJECT_ID>/assets/Biotop_2019_full"
+  alphaearth_collection: "GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"
+  scale: 10  # meters — native resolution of both embeddings
+  year: 2019
+
+# --- Area of Interest: Stockholm County convex hull ------------------------
+aoi_coordinates:
+  - [17.863060, 58.762674]
+  - [17.369290, 59.002130]
+  - [17.253530, 59.204598]
+  - [17.253367, 59.207844]
+  - [17.525829, 59.600758]
+  - [17.545725, 59.624924]
+  - [18.527082, 60.145999]
+  - [18.714264, 60.242796]
+  - [19.554972, 59.617073]
+  - [19.505094, 59.451774]
+  - [18.663123, 59.021551]
+  - [18.049344, 58.771053]
+  - [17.863060, 58.762674]
+
+# --- Biotope column name in the GEE asset ----------------------------------
+biotope_column: "Steg1_kod"
+
+# --- Wetland code-to-class mapping -----------------------------------------
+# Keys are Steg1_kod values; values are grouped class IDs.
+wetland_code_to_class:
+  440: 1   # Open wetland (fen/bog)
+  447: 2   # Reed wetland (>50% tall reed emergent vegetation >0.8m)
+  540: 3   # Shrub/half-high wetland vegetation
+  641: 4   # Forested wetland — pine-dominated
+  642: 4   # Forested wetland — spruce-dominated
+  643: 4   # Forested wetland — mixed conifer
+  644: 4   # Forested wetland — conifer-with-deciduous
+  645: 4   # Forested wetland — deciduous-dominated (hardwood)
+  646: 4   # Forested wetland — deciduous-dominated (birch etc.)
+  647: 4   # Forested wetland — other deciduous
+  340: 5   # Human-modified wetland — managed grassland on wet substrate
+  648: 5   # Human-modified wetland — disturbed/clearcut wetland forest
+
+# Class names for reporting
+class_names:
+  1: "Open wetland"
+  2: "Reed wetland"
+  3: "Shrub/half-high wetland"
+  4: "Forested wetland"
+  5: "Human-modified wetland"
+
+# --- Excluded codes --------------------------------------------------------
+# 640 is a temporary unclassified code in BIOTOP SE Step 1
+excluded_codes:
+  - 640
+
+# --- Forested wetland subtype mapping (for optional W06) -------------------
+forested_subtype_mapping:
+  641: 1  # Conifer-dominated (pine)
+  642: 1  # Conifer-dominated (spruce)
+  643: 1  # Conifer-dominated (mixed conifer)
+  644: 2  # Mixed (conifer-with-deciduous)
+  645: 3  # Deciduous-dominated
+  646: 3  # Deciduous-dominated
+  647: 3  # Deciduous-dominated
+
+forested_subtype_names:
+  1: "Conifer-dominated"
+  2: "Mixed"
+  3: "Deciduous-dominated"
+
+# --- Structure-matched non-wetland codes (for W02 diagnostic) --------------
+# Each wetland class is paired with structurally similar non-wetland codes
+# from BIOTOP SE to test whether models detect wetland-specific context.
+wetland_vs_nonwetland_pairs:
+  open:
+    name: "Open wetland vs Open non-wetland"
+    wetland_codes: [440]
+    nonwetland_codes: [400, 410, 411, 412, 413, 420, 430, 431]
+  shrub:
+    name: "Shrub wetland vs Shrub non-wetland"
+    wetland_codes: [540]
+    nonwetland_codes: [500, 510, 520, 530]
+  forested:
+    name: "Forested wetland vs Forested non-wetland"
+    wetland_codes: [641, 642, 643, 644, 645, 646, 647]
+    nonwetland_codes: [611, 612, 613, 614, 615, 616, 617,
+                       621, 622, 623, 624, 625, 626, 627,
+                       631, 632, 633, 634, 635, 636, 637]
+
+# --- Sentinel baseline configuration ---------------------------------------
+sentinel_baseline:
+  # S2 bands to extract (10m and 20m native resolution, all resampled to 10m)
+  s2_bands: ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"]
+  # Spectral indices computed per season
+  indices: ["NDVI", "NDWI"]
+  # Seasons (month ranges for 2019 composites)
+  seasons:
+    MAM: ["2019-03-01", "2019-06-01"]
+    JJA: ["2019-06-01", "2019-09-01"]
+    SON: ["2019-09-01", "2019-12-01"]
+  # S1 bands
+  s1_bands: ["VV", "VH"]
+  # S2 collection
+  s2_collection: "COPERNICUS/S2_SR_HARMONIZED"
+  s1_collection: "COPERNICUS/S1_GRD"
+  cloud_filter_percent: 20
+
+# --- Spatial processing parameters -----------------------------------------
+buffer:
+  inward_distance_m: 10          # Inward buffer to reduce edge mixed pixels
+  min_polygon_area_m2: 300       # Drop polygons smaller than this after buffering (~3 pixels at 10m)
+
+spatial_blocks:
+  block_size_km: 5               # Grid cell size for spatial blocking
+  n_folds: 5                     # Number of spatial CV folds
+
+# --- Pre-registered fallback thresholds ------------------------------------
+# "Sufficient support" for the main 5-class task
+fallback:
+  min_polygons_total: 50         # Minimum total polygons per class
+  min_folds_represented: 3       # Class must appear in at least this many folds (of n_folds)
+
+  # W06 forested wetland subtype thresholds
+  w06_min_polygons_per_subclass: 30
+  w06_min_folds_per_subclass: 2
+
+# --- Label audit -----------------------------------------------------------
+audit:
+  polygons_per_class: 15         # Stratified audit sample size (10-20 per class)
+
+# --- Reproducibility -------------------------------------------------------
+random_seeds: [42, 123, 456, 789, 1024]
+primary_seed: 42
+
+# --- Output paths (relative to project root) -------------------------------
+paths:
+  data_dir: "data"
+  results_dir: "results"
+  experiments_dir: "Experiments"
+
+  # Centroid archive (old run — for reference only)
+  centroid_archive_data: "data/centroid_archive"
+  centroid_archive_results: "results/centroid_archive"
+
+  # W00 outputs
+  polygon_table: "data/wetland_polygons_rp.csv"
+  audit_sample: "data/audit_sample.csv"
+  class_counts_by_code: "results/W00_class_counts_by_code.csv"
+  class_counts_by_group: "results/W00_class_counts_by_group.csv"
+  class_counts_by_fold: "results/W00_class_counts_by_group_fold.csv"
+  fallback_summary: "results/W00_fallback_evaluation.csv"
+
+  # W01 outputs — feature CSVs (representative point extraction)
+  features_alphaearth: "data/features_alphaearth_rp.csv"
+  features_tessera: "data/features_tessera_rp.csv"
+  features_sentinel: "data/features_sentinel_rp.csv"
+  w01_summary: "results/W01_feature_summary.csv"
+
+  # W01 non-wetland features (for W02 diagnostic)
+  nonwetland_polygons: "data/nonwetland_polygons_rp.csv"
+  features_nonwetland_alphaearth: "data/features_nonwetland_alphaearth_rp.csv"
+  features_nonwetland_tessera: "data/features_nonwetland_tessera_rp.csv"
+  features_nonwetland_sentinel: "data/features_nonwetland_sentinel_rp.csv"
+
+  # W02 outputs — main benchmark results
+  w02_spatial_cv: "results/W02_spatial_cv_results.csv"
+  w02_random_split: "results/W02_random_split_results.csv"
+  w02_per_class: "results/W02_per_class_f1.csv"
+  w02_confusion: "results/W02_confusion_matrices.csv"
+  w02_pairwise: "results/W02_pairwise_comparison.csv"
+
+  # W03 outputs — label efficiency
+  w03_learning_curves: "results/W03_learning_curves.csv"
+  w03_per_class: "results/W03_per_class_f1.csv"
+  w03_aulc: "results/W03_aulc_summary.csv"
+
+  # W08 outputs — temporal transfer
+  w08_transfer_results: "results/W08_temporal_transfer.csv"
+  w08_retention: "results/W08_retention_ratio.csv"
+  w08_cosine_stability: "results/W08_cosine_stability.csv"
+  w08_per_class: "results/W08_per_class_f1.csv"
+
+  # W04 outputs — pixel vs polygon ablation
+  w04_pixel_features_ae: "data/features_pixel_alphaearth.csv"
+  w04_pixel_features_sent: "data/features_pixel_sentinel.csv"
+  w04_results: "results/W04_pixel_vs_polygon.csv"
+  w04_per_class: "results/W04_per_class_f1.csv"
+
+  # W05 outputs — spatial stress test
+  w05_results: "results/W05_spatial_stress.csv"
+  w05_per_class: "results/W05_per_class_f1.csv"
+
+  # W06 outputs — forested wetland subtypes
+  w06_results: "results/W06_forested_subtypes.csv"
+  w06_per_class: "results/W06_forested_per_class.csv"
+  w06_confusion: "results/W06_confusion_matrices.csv"
+
+  # W07 outputs — embedding analysis
+  w07_separability: "results/W07_separability_metrics.csv"
+  w07_pca_variance: "results/W07_pca_variance.csv"

@@ -1,0 +1,15 @@
+feature_set,classifier,macro_f1_mean,macro_f1_std,bal_acc_mean,mean_time
+AE poly-mean,MLP-medium,0.6804,0.016,0.6693,208.736
+AE poly-mean,MLP-XL,0.6763,0.016,0.6644,383.636
+AE poly-mean,MLP-small,0.6748,0.0199,0.6622,70.296
+AE poly-mean,MLP-large,0.6742,0.017,0.6636,137.376
+AE poly-mean,LightGBM,0.6676,0.0077,0.7022,5.088
+TESSERA poly-mean,MLP-small,0.6525,0.0117,0.6265,7.928
+TESSERA poly-mean,MLP-XL,0.6493,0.013,0.6202,111.144
+TESSERA poly-mean,MLP-medium,0.649,0.0157,0.6212,21.156
+TESSERA poly-mean,MLP-large,0.6475,0.0185,0.62,54.42
+TESSERA poly-mean,LightGBM,0.6406,0.0094,0.6743,4.876
+AE poly-mean,LogReg,0.6277,0.0074,0.7093,174.172
+AE poly-mean,RF,0.6264,0.0149,0.5987,6.96
+TESSERA poly-mean,LogReg,0.6063,0.0065,0.6847,3.296
+TESSERA poly-mean,RF,0.5876,0.0164,0.5704,8.16

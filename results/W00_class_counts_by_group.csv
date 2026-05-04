@@ -1,0 +1,6 @@
+grouped_label,class_name,n_polygons,total_area_km2,mean_area_m2,codes_included
+1,Open wetland,5425,32.05461172515593,5908.7,[440]
+2,Reed wetland,1746,11.661200509558187,6678.8,[447]
+3,Shrub/half-high wetland,1618,4.729721943937937,2923.2,[540]
+4,Forested wetland,40295,108.84421882293928,2701.2,"[641, 642, 643, 644, 645, 646, 647]"
+5,Human-modified wetland,6194,36.27765035337943,5856.9,"[340, 648]"

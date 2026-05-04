@@ -1,0 +1,10 @@
+pair,feature_set,n_wetland,n_nonwetland,balanced_acc,auc,n_valid_folds
+Open wetland vs Open non-wetland,AlphaEarth,5402,5402,0.8789,0.9512,5
+Open wetland vs Open non-wetland,Sentinel,5170,5170,0.8484,0.9137,5
+Open wetland vs Open non-wetland,TESSERA,5197,5197,0.8154,0.9071,5
+Shrub wetland vs Shrub non-wetland,AlphaEarth,1614,1614,0.8361,0.9181,5
+Shrub wetland vs Shrub non-wetland,Sentinel,1618,1618,0.7623,0.8336,5
+Shrub wetland vs Shrub non-wetland,TESSERA,1606,1606,0.8221,0.8926,5
+Forested wetland vs Forested non-wetland,AlphaEarth,40215,40215,0.7932,0.8736,5
+Forested wetland vs Forested non-wetland,Sentinel,38792,38792,0.7373,0.8097,5
+Forested wetland vs Forested non-wetland,TESSERA,39939,39939,0.7869,0.8622,5
