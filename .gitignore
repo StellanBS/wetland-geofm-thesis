@@ -1,0 +1,77 @@
+# --------------------------------------------------------------------
+# SF100X Wetland Thesis — repository ignore rules
+# --------------------------------------------------------------------
+
+# Operating system / IDE / editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python build / cache artefacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Conda / virtualenv
+env/
+venv/
+.env
+.envrc
+.python-version
+
+# --------------------------------------------------------------------
+# Earth Engine credentials / service-account JSON — NEVER commit
+# --------------------------------------------------------------------
+*.json.key
+*service-account*.json
+ee_credentials*.json
+.config/earthengine/
+
+# --------------------------------------------------------------------
+# Heavy / non-redistributable data
+# --------------------------------------------------------------------
+# BIOTOP SE polygons (under non-commercial-research-use licence; not redistributed)
+data/
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qix
+*.gpkg
+*.gdb/
+
+# Local feature extraction CSVs (regenerable from W01 against your own GEE asset)
+features_*.csv
+
+# TESSERA tile cache (~22 GB, downloaded by W10)
+tessera_tiles/
+tessera_cache/
+*.tif
+*.tiff
+
+# Model checkpoints / large artefacts
+models/
+checkpoints/
+*.pkl
+*.joblib
+*.pt
+*.h5
+
+# --------------------------------------------------------------------
+# Working directories not part of the public artefact
+# --------------------------------------------------------------------
+scratch/
+tmp/
+*.log
